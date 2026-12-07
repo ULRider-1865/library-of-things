@@ -75,6 +75,7 @@
     "tags": ["Conference", "Presentation", "Poster"],
     "loanPeriod": "5 Days",
     "image": "https://d2jv02qf7xgjwx.cloudfront.net/accounts/197462/images/posterstorage.jpg",
+    "imageFit": "contain",
     "catalogUrl": "",
     "manualUrl": "",
     "includes": [
