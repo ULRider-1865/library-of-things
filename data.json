@@ -67,8 +67,8 @@
       { "item": "Protective Hard Slide Cover", "notes": "Snapped securely onto front" },
       { "item": "Mini-USB Charging Cable", "notes": "Stored in zip sleeve" }
     ]
-  }
-   {
+  },
+  {
     "id": "lot-004",
     "title": "Mr. Pen- Poster Storage Tube with Strap, 25-40 inches, Extendable",
     "category": "Career & Professional Development",
@@ -79,11 +79,11 @@
     "manualUrl": "",
     "includes": [
       "Adjustable Strap",
-      "Screw Cap",
+      "Screw Cap"
     ],
     "checklist": [
       { "item": "Adjustable strap" },
-      { "item": "Screw Cap" },
+      { "item": "Screw Cap" }
     ]
   }
 ]
