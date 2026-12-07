@@ -68,4 +68,22 @@
       { "item": "Mini-USB Charging Cable", "notes": "Stored in zip sleeve" }
     ]
   }
+   {
+    "id": "lot-004",
+    "title": "Mr. Pen- Poster Storage Tube with Strap, 25-40 inches, Extendable",
+    "category": "Career & Professional Development",
+    "tags": ["Conference", "Presentation", "Poster"],
+    "loanPeriod": "5 Days",
+    "image": "https://d2jv02qf7xgjwx.cloudfront.net/accounts/197462/images/posterstorage.jpg",
+    "catalogUrl": "",
+    "manualUrl": "",
+    "includes": [
+      "Adjustable Strap",
+      "Screw Cap",
+    ],
+    "checklist": [
+      { "item": "Adjustable strap" },
+      { "item": "Screw Cap" },
+    ]
+  }
 ]
