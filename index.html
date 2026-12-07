@@ -57,7 +57,7 @@
       margin-bottom: 0.75rem;
     }
 
-    /* LibGuides Box Container for Search & Filters */
+    /* LibGuides Box Container */
     .guide-box {
       background-color: #ffffff;
       border: 1px solid var(--rider-gray-border);
@@ -123,6 +123,20 @@
       padding: 0.25rem 0.6rem;
       border-radius: 4px;
     }
+    .new-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: #198754;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
 
     /* Category Badges */
     .badge-cat {
@@ -136,6 +150,25 @@
     .cat-tech  { background-color: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
     .cat-career { background-color: #fff3e0; color: #8d4004; border: 1px solid #ffe0b2; }
     .cat-default { background-color: #f1f3f5; color: #495057; border: 1px solid #ced4da; }
+
+    /* Clickable Tag Pills */
+    .tag-pill {
+      display: inline-block;
+      background-color: #f8f9fa;
+      color: #495057;
+      border: 1px solid #dee2e6;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.15rem 0.55rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tag-pill:hover {
+      background-color: var(--rider-cranberry-soft);
+      border-color: var(--rider-cranberry);
+      color: var(--rider-cranberry);
+    }
 
     /* Primary Rider Action Button */
     .btn-rider {
@@ -187,7 +220,7 @@
       <div class="hero-eyebrow"><i class="bi bi-tools me-1"></i> Moore Library Equipment &amp; Gear Lending</div>
       <h1 class="fw-bold display-6 mb-2">Library of Things</h1>
       <p class="lead mb-3 opacity-90">
-        Borrow audio gear, video rigs, calculators, and conference presentation tools free with your Rider ID.
+        Borrow podcast mics, mobile video rigs, graphing calculators, and conference gear free with your Rider ID.
       </p>
       <div class="d-flex justify-content-center flex-wrap gap-2">
         <button class="btn btn-light text-dark btn-sm fw-semibold px-3" data-bs-toggle="modal" data-bs-target="#suggestModal">
@@ -209,7 +242,10 @@
         <div class="col-12 col-lg-5">
           <div class="input-group">
             <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
-            <input type="text" id="searchInput" class="form-control" placeholder="Search gear, accessories, or use cases..." />
+            <input type="text" id="searchInput" class="form-control" placeholder="Search gear, projects (e.g. podcast, exam, poster)..." />
+            <button class="btn btn-outline-secondary d-none" type="button" id="clearSearchBtn" title="Clear search">
+              <i class="bi bi-x-lg"></i>
+            </button>
           </div>
         </div>
         <div class="col-12 col-lg-7 d-flex flex-wrap align-items-center justify-content-lg-end gap-2" id="filterPills">
@@ -220,9 +256,9 @@
           <button class="btn btn-sm filter-btn" data-category="Career & Professional Development"><i class="bi bi-briefcase me-1"></i>Career &amp; Prof. Dev.</button>
         </div>
       </div>
-      <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small text-muted">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top small text-muted">
         <span id="itemCount">Loading items...</span>
-        <span>Pick up &amp; return at the Moore Library Circulation Desk</span>
+        <span><i class="bi bi-geo-alt-fill text-danger me-1"></i>Pick up &amp; return at the Moore Library Circulation Desk (1st Floor)</span>
       </div>
     </section>
 
@@ -234,28 +270,34 @@
       </div>
     </div>
 
-    <!-- LibGuides-Style Borrowing Guidelines Box -->
+    <!-- LibGuides-Style Borrowing Guidelines & Student FAQ Box -->
     <section id="borrowing-info" class="guide-box mb-4">
       <h2 class="h5 fw-bold mb-3" style="color: var(--rider-cranberry);">
-        <i class="bi bi-card-checklist me-2"></i>Borrowing Guidelines
+        <i class="bi bi-card-checklist me-2"></i>How Borrowing Works &amp; Quick Policies
       </h2>
       <div class="row g-3 small">
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <div class="p-3 bg-light rounded h-100 border">
-            <strong class="d-block mb-1 text-dark"><i class="bi bi-person-badge me-1 text-danger"></i>1. Check Out with Rider ID</strong>
-            All items are available to current Rider students, faculty, and staff at the main Circulation Desk.
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-person-badge me-1 text-danger"></i>1. Free with Rider ID</strong>
+            Available to all current Rider students, faculty, and staff. Present your physical or mobile Rider ID at the Circulation Desk.
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <div class="p-3 bg-light rounded h-100 border">
-            <strong class="d-block mb-1 text-dark"><i class="bi bi-clock-history me-1 text-danger"></i>2. Loan Periods</strong>
-            Loan lengths vary by kit (3 to 7 days). Check availability in the catalog before visiting.
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-clock-history me-1 text-danger"></i>2. Loans &amp; Renewals</strong>
+            Loan periods range from 3 to 7 days. Need extra time for a project? Ask at the desk or check your library account for renewal eligibility.
           </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-6 col-lg-3">
           <div class="p-3 bg-light rounded h-100 border">
-            <strong class="d-block mb-1 text-dark"><i class="bi bi-box-seam me-1 text-danger"></i>3. Inspect Packing Slip</strong>
-            Use each item's <strong>Packing Slip</strong> button to verify all cables and parts are included before returning.
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-box-seam me-1 text-danger"></i>3. Check the Packing Slip</strong>
+            Every kit includes a digital <strong>Packing Slip</strong> so you can verify all cables, adapters, and caps are packed before returning.
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="p-3 bg-light rounded h-100 border">
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-shield-check me-1 text-danger"></i>4. Care &amp; Returns</strong>
+            Return all gear directly to a staff member at the Moore Library Circulation Desk (do not place electronics in outdoor book drops).
           </div>
         </div>
       </div>
@@ -266,10 +308,10 @@
   <footer class="lib-footer py-4 mt-5">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
       <div>
-        <strong>Rider University Libraries</strong> &bull; 2083 Lawrenceville Road, Lawrenceville, NJ 08648
+        <strong>Rider University Libraries</strong> &bull; Moore Library, 2083 Lawrenceville Road, Lawrenceville, NJ
       </div>
       <div>
-        Need help? Visit <a href="https://guides.rider.edu/home" target="_blank">guides.rider.edu/home</a>
+        Questions? Visit <a href="https://guides.rider.edu/home" target="_blank">guides.rider.edu/home</a>
       </div>
     </div>
   </footer>
@@ -284,7 +326,7 @@
         </div>
         <div class="modal-body">
           <p class="small text-muted mb-3">
-            What equipment, tool, or learning gadget would help your class projects or student organization? Let us know so we can evaluate it for future procurement cycles.
+            What equipment, creative tool, or study gadget would help your class projects or student organization? Let us know so we can evaluate it for future additions.
           </p>
           <!-- Replace '#' with your actual Google Form link -->
           <div class="d-grid gap-2">
@@ -329,6 +371,13 @@
       return 'cat-default';
     }
 
+    function filterByTag(tagText) {
+      const searchInput = document.getElementById('searchInput');
+      searchInput.value = tagText;
+      applyFilters();
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     function renderItems(items) {
       const grid = document.getElementById('itemGrid');
       const countLabel = document.getElementById('itemCount');
@@ -350,13 +399,41 @@
         const card = document.createElement('div');
         card.className = 'col';
 
-        // Check if item has a checklist; conditionally display the button
+        // Optional "New" badge
+        const newBadgeHtml = item.isNew
+          ? `<span class="new-pill">New</span>`
+          : '';
+
+        // Optional Quick-Start Guide button
+        const manualButtonHtml = item.manualUrl && item.manualUrl.trim() !== ''
+          ? `<a href="${item.manualUrl}" target="_blank" class="btn btn-outline-dark btn-sm fw-semibold" title="Open Quick-Start Guide"><i class="bi bi-book me-1"></i>Guide</a>`
+          : '';
+
+        // Optional Packing Slip button
         const hasChecklist = item.checklist && item.checklist.length > 0;
         const slipButtonHtml = hasChecklist
           ? `<a href="check.html?id=${item.id}" class="btn btn-outline-secondary btn-sm fw-semibold" title="View Packing Checklist"><i class="bi bi-list-check me-1"></i>Packing Slip</a>`
           : '';
 
-        // Apply custom imageFit ('contain' vs default 'cover')
+        // Primary Catalog button (gracefully handles empty catalogUrl)
+        const hasCatalogUrl = item.catalogUrl && item.catalogUrl.trim() !== '';
+        const catalogButtonHtml = hasCatalogUrl
+          ? `<a href="${item.catalogUrl}" target="_blank" class="btn btn-rider btn-sm fw-semibold flex-grow-1">Check Availability</a>`
+          : `<button type="button" class="btn btn-secondary btn-sm fw-semibold flex-grow-1" disabled title="Catalog record being updated">Ask at Desk</button>`;
+
+        // Student-friendly use-case description
+        const descriptionHtml = item.description
+          ? `<p class="small text-secondary mb-2">${item.description}</p>`
+          : '';
+
+        // Clickable tags
+        const tagsHtml = (item.tags && item.tags.length > 0)
+          ? `<div class="d-flex flex-wrap gap-1 mb-3">
+              ${item.tags.map(tag => `<span class="tag-pill" onclick="filterByTag('${tag.replace(/'/g, "\\'")}')">#${tag}</span>`).join('')}
+             </div>`
+          : '';
+
+        // Custom imageFit ('contain' vs default 'cover')
         const imgFit = item.imageFit || 'cover';
         const imgBg = imgFit === 'contain' ? '#ffffff' : '#e9ecef';
         const catClass = getCategoryClass(item.category);
@@ -364,6 +441,7 @@
         card.innerHTML = `
           <div class="card h-100 shadow-sm lot-card">
             <div class="card-img-wrapper">
+              ${newBadgeHtml}
               <img src="${item.image}"
                    class="card-img-top"
                    style="object-fit: ${imgFit}; background-color: ${imgBg};"
@@ -376,15 +454,16 @@
                 <span class="badge badge-cat ${catClass}">${item.category || 'General'}</span>
               </div>
               <h5 class="card-title fw-bold mb-2">${item.title}</h5>
-              <p class="small text-muted mb-3 flex-grow-1">
+              ${descriptionHtml}
+              <p class="small text-muted mb-2 flex-grow-1">
                 <strong class="text-dark">Kit Includes:</strong> ${(item.includes || []).join(', ')}
               </p>
+              ${tagsHtml}
 
               <!-- Action Buttons -->
-              <div class="mt-auto d-flex gap-2 pt-2 border-top">
-                <a href="${item.catalogUrl || '#'}" target="_blank" class="btn btn-rider btn-sm fw-semibold flex-grow-1">
-                  Check Availability
-                </a>
+              <div class="mt-auto d-flex flex-wrap gap-2 pt-2 border-top">
+                ${catalogButtonHtml}
+                ${manualButtonHtml}
                 ${slipButtonHtml}
               </div>
             </div>
@@ -394,7 +473,15 @@
     }
 
     // Search and Category Filter Handler
-    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    searchInputEl.addEventListener('input', applyFilters);
+    clearSearchBtn.addEventListener('click', () => {
+      searchInputEl.value = '';
+      applyFilters();
+    });
+
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const clickedBtn = e.currentTarget;
@@ -406,10 +493,13 @@
     });
 
     function applyFilters() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const query = searchInputEl.value.toLowerCase().trim();
+      clearSearchBtn.classList.toggle('d-none', query === '');
+
       const filtered = allItems.filter(item => {
         const matchesCategory = (activeCategory === 'All' || item.category === activeCategory);
         const matchesSearch = item.title.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query)) ||
           (item.includes && item.includes.some(part => part.toLowerCase().includes(query))) ||
           (item.tags && item.tags.some(t => t.toLowerCase().includes(query)));
         return matchesCategory && matchesSearch;
