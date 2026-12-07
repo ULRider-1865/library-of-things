@@ -3,75 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Library of Things | Rider University Library</title>
+  <title>Library of Things | Rider University Libraries</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <style>
     :root {
       --rider-cranberry: #891b2f;
-      --rider-dark: #212529;
+      --rider-cranberry-dark: #6b1424;
+      --rider-cranberry-soft: #fdf2f4;
+      --rider-slate: #2c3e50;
+      --rider-gray-border: #dee2e6;
+      --rider-bg: #f4f5f7;
     }
+
+    body {
+      background-color: var(--rider-bg);
+      color: #212529;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Top Institutional Bar (LibGuides style) */
+    .lib-topbar {
+      background-color: #ffffff;
+      border-bottom: 3px solid var(--rider-cranberry);
+      font-size: 0.9rem;
+    }
+    .lib-topbar a {
+      color: var(--rider-cranberry);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .lib-topbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero Banner */
     .hero {
-      background-color: var(--rider-cranberry);
-      color: white;
+      background: linear-gradient(135deg, var(--rider-cranberry) 0%, var(--rider-cranberry-dark) 100%);
+      color: #ffffff;
       padding: 2.75rem 1rem;
+      border-bottom: 4px solid #1f2428;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.25rem 0.85rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* LibGuides Box Container for Search & Filters */
+    .guide-box {
+      background-color: #ffffff;
+      border: 1px solid var(--rider-gray-border);
+      border-top: 4px solid var(--rider-cranberry);
+      border-radius: 6px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Filter Buttons */
+    .filter-btn {
+      border-radius: 20px;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background-color: var(--rider-cranberry);
+      border-color: var(--rider-cranberry);
+      color: #ffffff;
+    }
+    .filter-btn:not(.active) {
+      background-color: #ffffff;
+      border-color: #ced4da;
+      color: #495057;
+    }
+    .filter-btn:not(.active):hover {
+      border-color: var(--rider-cranberry);
+      color: var(--rider-cranberry);
+      background-color: var(--rider-cranberry-soft);
+    }
+
+    /* Item Cards */
+    .lot-card {
+      border: 1px solid var(--rider-gray-border);
+      border-top: 3px solid var(--rider-cranberry);
+      border-radius: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+    .lot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09) !important;
+    }
+    .card-img-wrapper {
+      position: relative;
+      border-bottom: 1px solid #eceff1;
     }
     .card-img-top {
       height: 210px;
+      width: 100%;
       object-fit: cover;
       background-color: #e9ecef;
     }
+    .loan-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(33, 37, 41, 0.88);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    /* Category Badges */
     .badge-cat {
-      background-color: #f1f3f5;
-      color: #495057;
-      border: 1px solid #ced4da;
+      font-weight: 600;
+      font-size: 0.75rem;
+      padding: 0.35em 0.65em;
+      border-radius: 4px;
+    }
+    .cat-audio { background-color: #e8f4fd; color: #0c5460; border: 1px solid #bee5eb; }
+    .cat-video { background-color: #f3e8fd; color: #4a148c; border: 1px solid #d1c4e9; }
+    .cat-tech  { background-color: #e8f5e9; color: #1b5e20; border: 1px solid #c8e6c9; }
+    .cat-career { background-color: #fff3e0; color: #8d4004; border: 1px solid #ffe0b2; }
+    .cat-default { background-color: #f1f3f5; color: #495057; border: 1px solid #ced4da; }
+
+    /* Primary Rider Action Button */
+    .btn-rider {
+      background-color: var(--rider-cranberry);
+      border-color: var(--rider-cranberry);
+      color: #ffffff;
+    }
+    .btn-rider:hover {
+      background-color: var(--rider-cranberry-dark);
+      border-color: var(--rider-cranberry-dark);
+      color: #ffffff;
+    }
+
+    /* LibGuides Footer */
+    .lib-footer {
+      background-color: #212529;
+      color: #ced4da;
+      border-top: 4px solid var(--rider-cranberry);
+      font-size: 0.875rem;
+    }
+    .lib-footer a {
+      color: #ffffff;
+      text-decoration: underline;
     }
   </style>
 </head>
-<body class="bg-light">
+<body>
 
-  <!-- Header -->
+  <!-- Top Institutional Navigation -->
+  <nav class="lib-topbar py-2">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <a href="https://guides.rider.edu/home" target="_blank">
+          <i class="bi bi-book-half me-1"></i> Rider University Libraries
+        </a>
+        <span class="text-muted mx-2">/</span>
+        <span class="text-secondary fw-semibold">Library of Things</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="https://guides.rider.edu/home" target="_blank">Research Guides</a>
+        <a href="https://rider.primo.exlibrisgroup.com/" target="_blank">Library Catalog</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
   <header class="hero text-center shadow-sm">
-    <div class="container" style="max-width: 760px;">
-      <h1 class="fw-bold">Library of Things</h1>
-      <p class="lead mb-3">Borrow technology, creative gear, study electronics, and tools for your projects.</p>
-      <button class="btn btn-outline-light btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#suggestModal">
-        💡 Suggest a Thing for the Collection
-      </button>
+    <div class="container" style="max-width: 780px;">
+      <div class="hero-eyebrow"><i class="bi bi-tools me-1"></i> Moore Library Equipment &amp; Gear Lending</div>
+      <h1 class="fw-bold display-6 mb-2">Library of Things</h1>
+      <p class="lead mb-3 opacity-90">
+        Borrow audio gear, video rigs, calculators, and conference presentation tools free with your Rider ID.
+      </p>
+      <div class="d-flex justify-content-center flex-wrap gap-2">
+        <button class="btn btn-light text-dark btn-sm fw-semibold px-3" data-bs-toggle="modal" data-bs-target="#suggestModal">
+          <i class="bi bi-lightbulb-fill text-warning me-1"></i> Suggest a Thing for the Collection
+        </button>
+        <a href="#borrowing-info" class="btn btn-outline-light btn-sm fw-semibold px-3">
+          <i class="bi bi-info-circle me-1"></i> How Borrowing Works
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Main Content Area -->
   <main class="container my-4">
-    <!-- Search & Filter Controls -->
-    <div class="row g-2 justify-content-between align-items-center mb-4">
-      <div class="col-12 col-md-5">
-        <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Search gear, accessories, or use cases..." />
+
+    <!-- LibGuides-Style Search & Filter Panel -->
+    <section class="guide-box mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-lg-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white text-muted"><i class="bi bi-search"></i></span>
+            <input type="text" id="searchInput" class="form-control" placeholder="Search gear, accessories, or use cases..." />
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 d-flex flex-wrap align-items-center justify-content-lg-end gap-2" id="filterPills">
+          <button class="btn btn-sm filter-btn active" data-category="All">All Items</button>
+          <button class="btn btn-sm filter-btn" data-category="Audio & Podcasting"><i class="bi bi-mic me-1"></i>Audio</button>
+          <button class="btn btn-sm filter-btn" data-category="Video & Photo"><i class="bi bi-camera-video me-1"></i>Video</button>
+          <button class="btn btn-sm filter-btn" data-category="Study & Tech"><i class="bi bi-calculator me-1"></i>Study &amp; Tech</button>
+          <button class="btn btn-sm filter-btn" data-category="Career & Professional Development"><i class="bi bi-briefcase me-1"></i>Career &amp; Prof. Dev.</button>
+        </div>
       </div>
-      <div class="col-12 col-md-auto d-flex flex-wrap gap-2" id="filterPills">
-        <button class="btn btn-sm btn-dark filter-btn active" data-category="All">All Items</button>
-        <button class="btn btn-sm btn-outline-secondary filter-btn" data-category="Audio & Podcasting">Audio</button>
-        <button class="btn btn-sm btn-outline-secondary filter-btn" data-category="Video & Photo">Video</button>
-        <button class="btn btn-sm btn-outline-secondary filter-btn" data-category="Study & Tech">Study & Tech</button>
-        <button class="btn btn-sm btn-outline-secondary filter-btn" data-category="Career & Professional Development">Career and Professional Development</button>
+      <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top small text-muted">
+        <span id="itemCount">Loading items...</span>
+        <span>Pick up &amp; return at the Moore Library Circulation Desk</span>
       </div>
-    </div>
+    </section>
 
     <!-- Dynamic Item Grid -->
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="itemGrid">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-5" id="itemGrid">
       <div class="col-12 text-center text-muted my-5">
         <div class="spinner-border text-secondary mb-2" role="status"></div>
         <p>Loading collection items...</p>
       </div>
     </div>
+
+    <!-- LibGuides-Style Borrowing Guidelines Box -->
+    <section id="borrowing-info" class="guide-box mb-4">
+      <h2 class="h5 fw-bold mb-3" style="color: var(--rider-cranberry);">
+        <i class="bi bi-card-checklist me-2"></i>Borrowing Guidelines
+      </h2>
+      <div class="row g-3 small">
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded h-100 border">
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-person-badge me-1 text-danger"></i>1. Check Out with Rider ID</strong>
+            All items are available to current Rider students, faculty, and staff at the main Circulation Desk.
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded h-100 border">
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-clock-history me-1 text-danger"></i>2. Loan Periods</strong>
+            Loan lengths vary by kit (3 to 7 days). Check availability in the catalog before visiting.
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 bg-light rounded h-100 border">
+            <strong class="d-block mb-1 text-dark"><i class="bi bi-box-seam me-1 text-danger"></i>3. Inspect Packing Slip</strong>
+            Use each item's <strong>Packing Slip</strong> button to verify all cables and parts are included before returning.
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Suggestion Modal (Option 3) -->
+  <!-- Footer -->
+  <footer class="lib-footer py-4 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>
+        <strong>Rider University Libraries</strong> &bull; 2083 Lawrenceville Road, Lawrenceville, NJ 08648
+      </div>
+      <div>
+        Need help? Visit <a href="https://guides.rider.edu/home" target="_blank">guides.rider.edu/home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Suggestion Modal -->
   <div class="modal fade" id="suggestModal" tabindex="-1" aria-labelledby="suggestModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
-        <div class="modal-header">
+        <div class="modal-header" style="background-color: var(--rider-cranberry); color: #ffffff;">
           <h5 class="modal-title fw-bold" id="suggestModalLabel">Suggest an Item to Borrow</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <p class="small text-muted mb-3">
@@ -79,7 +288,7 @@
           </p>
           <!-- Replace '#' with your actual Google Form link -->
           <div class="d-grid gap-2">
-            <a href="#" target="_blank" class="btn btn-danger fw-semibold">Open Suggestion Intake Form</a>
+            <a href="#" target="_blank" class="btn btn-rider fw-semibold">Open Suggestion Intake Form</a>
           </div>
         </div>
       </div>
@@ -103,6 +312,7 @@
       })
       .catch(err => {
         console.error('Failed to load data.json:', err);
+        document.getElementById('itemCount').textContent = '0 items available';
         document.getElementById('itemGrid').innerHTML = `
           <div class="col-12 text-center text-danger my-5">
             <h5>Unable to load collection data.</h5>
@@ -110,12 +320,29 @@
           </div>`;
       });
 
+    function getCategoryClass(category) {
+      if (!category) return 'cat-default';
+      if (category.includes('Audio')) return 'cat-audio';
+      if (category.includes('Video')) return 'cat-video';
+      if (category.includes('Study')) return 'cat-tech';
+      if (category.includes('Career')) return 'cat-career';
+      return 'cat-default';
+    }
+
     function renderItems(items) {
       const grid = document.getElementById('itemGrid');
+      const countLabel = document.getElementById('itemCount');
       grid.innerHTML = '';
 
+      countLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
       if (items.length === 0) {
-        grid.innerHTML = '<div class="col-12 text-center text-muted my-5"><h5>No matching gear found. Try another search term!</h5></div>';
+        grid.innerHTML = `
+          <div class="col-12 text-center text-muted my-5">
+            <i class="bi bi-search fs-2 d-block mb-2"></i>
+            <h5>No matching gear found.</h5>
+            <p class="small">Try clearing your search or selecting "All Items".</p>
+          </div>`;
         return;
       }
 
@@ -126,33 +353,38 @@
         // Check if item has a checklist; conditionally display the button
         const hasChecklist = item.checklist && item.checklist.length > 0;
         const slipButtonHtml = hasChecklist
-          ? `<a href="check.html?id=${item.id}" class="btn btn-outline-secondary btn-sm fw-semibold" title="View Packing Checklist">📋 Packing Slip</a>`
+          ? `<a href="check.html?id=${item.id}" class="btn btn-outline-secondary btn-sm fw-semibold" title="View Packing Checklist"><i class="bi bi-list-check me-1"></i>Packing Slip</a>`
           : '';
 
-        // Apply custom imageFit ('contain' vs default 'cover') and clean background
+        // Apply custom imageFit ('contain' vs default 'cover')
         const imgFit = item.imageFit || 'cover';
         const imgBg = imgFit === 'contain' ? '#ffffff' : '#e9ecef';
+        const catClass = getCategoryClass(item.category);
 
         card.innerHTML = `
-          <div class="card h-100 shadow-sm border-0">
-            <img src="${item.image}" 
-                 class="card-img-top" 
-                 style="object-fit: ${imgFit}; background-color: ${imgBg};" 
-                 alt="${item.title}" 
-                 onerror="this.src='https://placehold.co/600x400?text=No+Photo'">
+          <div class="card h-100 shadow-sm lot-card">
+            <div class="card-img-wrapper">
+              <img src="${item.image}"
+                   class="card-img-top"
+                   style="object-fit: ${imgFit}; background-color: ${imgBg};"
+                   alt="${item.title}"
+                   onerror="this.src='https://placehold.co/600x400?text=No+Photo'">
+              <span class="loan-pill"><i class="bi bi-clock me-1"></i>${item.loanPeriod || 'Standard'} Loan</span>
+            </div>
             <div class="card-body d-flex flex-column">
-              <div class="d-flex justify-content-between align-items-center mb-2">
-                <span class="badge badge-cat">${item.category || 'General'}</span>
-                <small class="text-muted fw-bold">${item.loanPeriod || 'Standard'} Loan</small>
+              <div class="mb-2">
+                <span class="badge badge-cat ${catClass}">${item.category || 'General'}</span>
               </div>
               <h5 class="card-title fw-bold mb-2">${item.title}</h5>
               <p class="small text-muted mb-3 flex-grow-1">
-                <strong>Kit Includes:</strong> ${(item.includes || []).join(', ')}
+                <strong class="text-dark">Kit Includes:</strong> ${(item.includes || []).join(', ')}
               </p>
-              
+
               <!-- Action Buttons -->
-              <div class="mt-auto d-flex gap-2">
-                <a href="${item.catalogUrl || '#'}" target="_blank" class="btn btn-outline-dark btn-sm fw-semibold flex-grow-1">Check Availability & Hold</a>
+              <div class="mt-auto d-flex gap-2 pt-2 border-top">
+                <a href="${item.catalogUrl || '#'}" target="_blank" class="btn btn-rider btn-sm fw-semibold flex-grow-1">
+                  Check Availability
+                </a>
                 ${slipButtonHtml}
               </div>
             </div>
@@ -165,11 +397,10 @@
     document.getElementById('searchInput').addEventListener('input', applyFilters);
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('btn-dark', 'active'));
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.add('btn-outline-secondary'));
-        e.target.classList.remove('btn-outline-secondary');
-        e.target.classList.add('btn-dark', 'active');
-        activeCategory = e.target.getAttribute('data-category');
+        const clickedBtn = e.currentTarget;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        clickedBtn.classList.add('active');
+        activeCategory = clickedBtn.getAttribute('data-category');
         applyFilters();
       });
     });
