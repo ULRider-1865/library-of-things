@@ -92,4 +92,29 @@
       { "item": "Screw Cap" }
     ]
   }
+   {
+    "id": "lot-005",
+    "title": "Anker PowerConf Speakerphone, Zoom Certified Conference Speaker with 6 Mics",
+    "category": "Audio & Podcasting",
+    "description": "The Anker PowerConf is a portable Bluetooth conference speakerphone engineered for professional communication. It provides high-quality audio pickup and playback, making it an ideal solution for conference calls in various environments.Key Features
+Connectivity: Supports USB and Bluetooth pairing for seamless connection to computers and mobile devices.
+Intuitive Controls: Includes dedicated buttons for volume, call management, and microphone muting.
+Battery Performance: Equipped with a 6700 mAh battery, offering up to 24 hours of talk time and external device charging capabilities.
+Status Monitoring: Features LED indicators for power, Bluetooth status, and battery levels.",
+    "tags": ["Conference", "Presentation", "Job Interview"],
+    "loanPeriod": "5 Days",
+    "isNew": true,
+    "image": "https://d2jv02qf7xgjwx.cloudfront.net/accounts/197462/images/anker.jpeg",
+    "imageFit": "contain",
+    "catalogUrl": "",
+    "manualUrl": "https://guides.rider.edu/ld.php?content_id=87269303",
+    "includes": [
+      "Charging Cable",
+      "Charge Adapter"
+    ],
+    "checklist": [
+      { "item": "Charging Cable" },
+      { "item": "Charge Adapter" }
+    ]
+  }
 ]
